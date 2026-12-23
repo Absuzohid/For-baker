@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8f5a32">
+  <meta name="description" content="Non ishlab chiqarish, dokonlarga berish va qarzlarni hisoblash ilovasi.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>Non xisoblagich</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,6 +20,8 @@
       <p class="eyebrow">Non xisoblagich</p>
       <h1 id="authTitle">Akkaunt yaratish</h1>
       <p class="muted">Hisob va ma’lumotlar shu qurilmada saqlanadi. Kirish uchun ism, telefon raqami va parol kerak.</p>
+      <button class="secondary-button install-app-button" type="button">Ilova qilib o‘rnatish</button>
+      <p class="muted install-help">iPhone’da Safari’ning Ulashish menyusidan “Bosh ekranga qo‘shish”ni tanlang.</p>
 
       <form id="registerForm">
         <div class="field">
@@ -59,6 +68,7 @@
       </div>
       <div class="header-actions">
         <p id="accountInfo" class="account-info"></p>
+        <button class="secondary-button install-app-button" type="button">Ilova qilib o‘rnatish</button>
         <button id="todayButton" class="secondary-button" type="button">Bugungi sana</button>
         <button id="logoutButton" class="secondary-button" type="button">Chiqish</button>
       </div>
@@ -99,9 +109,6 @@
             <div class="field">
               <label for="breadCount">Non soni</label>
               <input id="breadCount" type="number" min="1" step="1" inputmode="numeric" placeholder="Masalan: 100">
-            </div>
-            <div class="field">
-            
             </div>
           </div>
           <button class="primary-button" type="submit">Qoshish</button>

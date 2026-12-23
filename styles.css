@@ -99,6 +99,15 @@ main {
   width: 100%;
 }
 
+.install-app-button {
+  margin-bottom: 12px;
+}
+
+.install-help {
+  margin-top: 0;
+  font-size: 14px;
+}
+
 .text-button {
   display: block;
   margin: 14px auto 0;

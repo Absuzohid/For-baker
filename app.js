@@ -9,6 +9,30 @@ const localBackup = loadState();
 const state = { records: [] };
 let currentUser = null;
 let accounts = loadAccounts();
+let installPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  showToast("Ilova qurilmaga o‘rnatildi.");
+});
+
+document.querySelectorAll(".install-app-button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    if (!installPrompt) {
+      showToast("Brauzer menyusidan “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish”ni tanlang.");
+      return;
+    }
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    installPrompt = null;
+    if (choice.outcome === "accepted") showToast("Ilova o‘rnatilmoqda.");
+  });
+});
 
 function loadState() {
   try {
@@ -631,3 +655,8 @@ const savedPhone = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
 const savedAccount = accounts.find((account) => account.phone === savedPhone);
 if (savedAccount) openAccount(savedAccount);
 else setAuthMode(accounts.length ? "login" : "register");
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js")
+    .catch((error) => console.error("Ilovani oflayn ishlashga tayyorlab bolmadi:", error));
+}
