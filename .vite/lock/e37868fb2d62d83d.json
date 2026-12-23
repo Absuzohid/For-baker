@@ -1,0 +1,16 @@
+{
+  "command": "dev",
+  "root": "C:/Users/Lenovo/Desktop/for-baker",
+  "configFile": null,
+  "mode": "development",
+  "pid": 2996,
+  "startTime": "win32:639330387984894530",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": [
+      "http://10.89.141.231:5173/"
+    ]
+  }
+}

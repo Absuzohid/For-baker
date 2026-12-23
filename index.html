@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f5a32">
+  <title>Non xisoblagich</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="authView" class="auth-view">
+    <article class="card auth-card">
+      <p class="eyebrow">Non xisoblagich</p>
+      <h1 id="authTitle">Akkaunt yaratish</h1>
+      <p class="muted">Hisob va ma’lumotlar shu qurilmada saqlanadi. Kirish uchun ism, telefon raqami va parol kerak.</p>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="registerFirstName">Ism</label>
+          <input id="registerFirstName" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="registerPhone">Telefon raqami</label>
+          <input id="registerPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" required>
+        </div>
+        <div class="field">
+          <label for="registerPassword">Parol</label>
+          <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <button class="primary-button auth-submit" type="submit">Akkaunt yaratish</button>
+        <button id="showLogin" class="text-button" type="button">Akkauntingiz bormi? Kirish</button>
+      </form>
+
+      <form id="loginForm" hidden>
+        <div class="field">
+          <label for="loginFirstName">Ism</label>
+          <input id="loginFirstName" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="loginPhone">Telefon raqami</label>
+          <input id="loginPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Parol</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="primary-button auth-submit" type="submit">Kirish</button>
+      </form>
+      <button id="showRegister" class="text-button" type="button" hidden>Yangi hisob yaratish</button>
+      <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <div id="appShell" hidden>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Kunlik hisob</p>
+        <h1>Non xisoblagich</h1>
+      </div>
+      <div class="header-actions">
+        <p id="accountInfo" class="account-info"></p>
+        <button id="todayButton" class="secondary-button" type="button">Bugungi sana</button>
+        <button id="logoutButton" class="secondary-button" type="button">Chiqish</button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="Bosh menyu">
+        <button class="tab active" type="button" data-tab="register">Hisobga olish</button>
+        <button class="tab" type="button" data-tab="shops">Dokonlar</button>
+        <button class="tab" type="button" data-tab="calculator">Hisoblash</button>
+        <button class="tab" type="button" data-tab="history">Tarix</button>
+      </nav>
+
+    <section id="register" class="tab-panel active">
+      <div class="date-row">
+        <label for="recordDate">Sana</label>
+        <input id="recordDate" type="date">
+      </div>
+
+      <article class="card">
+        <h2>Bir kunda tayyorlangan nonlar</h2>
+        <div class="field">
+          <label for="totalBread">Jami non soni</label>
+          <input id="totalBread" type="number" min="0" step="1" inputmode="numeric" placeholder="Masalan: 500">
+        </div>
+        <button id="saveBread" class="primary-button" type="button">Saqlash</button>
+      </article>
+
+      <article class="card">
+        <h2>Dokonga non berish</h2>
+        <form id="distributionForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="shopName">Dokan nomi</label>
+              <input id="shopName" type="text" list="shopSuggestions" autocomplete="off" placeholder="Masalan: Markaziy dokon">
+              <datalist id="shopSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label for="breadCount">Non soni</label>
+              <input id="breadCount" type="number" min="1" step="1" inputmode="numeric" placeholder="Masalan: 100">
+            </div>
+            <div class="field">
+            
+            </div>
+          </div>
+          <button class="primary-button" type="submit">Qoshish</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <h2>Bu kundagi berilgan nonlar</h2>
+          <button id="printDay" class="secondary-button small" type="button">Chop etish</button>
+        </div>
+        <div id="distributionList" class="list"></div>
+        <div id="dailySummary" class="summary"></div>
+      </article>
+    </section>
+
+    <section id="shops" class="tab-panel">
+      <article class="card">
+        <h2>Dokonlar boyicha umumiy hisob</h2>
+        <div class="field search-field">
+          <label for="shopSearch">Dokon qidirish</label>
+          <input id="shopSearch" type="search" placeholder="Dokan nomini yozing">
+        </div>
+        <div id="shopList" class="list"></div>
+      </article>
+    </section>
+
+    <section id="calculator" class="tab-panel">
+      <article class="card">
+        <h2>Hisoblash paneli</h2>
+        <p class="muted">Tanlangan dokonning oxirgi kunlardagi berilgan nonlarini hisoblang. Har bir non narxi 4 500 so'm.</p>
+        <div class="date-row">
+          <label for="calculatorDate">Hisob oxirgi sana</label>
+          <input id="calculatorDate" type="date">
+        </div>
+        <div class="form-grid calculator-form">
+          <div class="field">
+            <label for="calculatorShop">Dokonni tanlang</label>
+            <select id="calculatorShop"></select>
+          </div>
+          <div class="field">
+            <label for="calculatorDays">Necha kunlik hisob</label>
+            <input id="calculatorDays" type="number" min="1" step="1" value="1" inputmode="numeric">
+          </div>
+        </div>
+        <div id="calculatorResult" class="calculator-result" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section id="history" class="tab-panel">
+      <article class="card">
+        <div class="card-heading">
+          <h2>Kunlar tarixi</h2>
+          <button id="clearAll" class="danger-button small" type="button">Barcha malumotlarni ochirish</button>
+        </div>
+        <div id="historyList" class="list"></div>
+      </article>
+      <article class="card">
+        <h2>Zaxira nusxa</h2>
+        <p class="muted">Malumotlar telefon yoki kompyuterga yuklanadi.</p>
+        <div class="button-row">
+          <button id="exportData" class="secondary-button" type="button">Malumotlarni saqlash</button>
+          <label class="secondary-button file-button" for="importFile">Malumotni tiklash</label>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </article>
+    </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+Loyiha nomi -  Non xisoblagich
+
+Loyiha haqida biz non tayyorlamiz shuning biz bir kunda nechta non chiqanini nechta odamga berganimizni va har bir odamni 1 yoki bir necha kunlik nonlarini narxini xisoblaymiz.
+
+Bundagi muamolar esa :
+
+1.Daftarga yozish vaqt olaadi yoki daftarga yozish esdan chiqishi yoqolib qolishi kabi muamolar.
+
+2. Hisoblashda adashish pulni aniq hisoblab bera olmaydi.
+
+Loyihaning asosiy maqsadi :
+
+1.Bir kunda nechta no chiqani
+
+2. Qaysi dokonlarga nechta non berilgani
+
+3. Har bir do'kon uchun alohida hisoblash va bu hisoblash nechta  non bo'lsa narxi nech pul bolsa shuncha noni hisoblash.
+
+4.Tepada aytilgan muamolarni oldini olish 
+
+Va bu loyihani hamma odam tushuna olishi kerak qari yoki yosh odam va tizimda xotira hamma narsani saqlasin biror ta xatolarsiz, mukammal va xavsiz bolishi kerak.
+
+Men bu loyihada umuman kod yozmoqchi emasman.
+
+Men senga loyihamda fayl va papkalar ochishga vakolat beraman.
+
+Loyihamda:
+React + js dan.
+ 
+
+
+ Dizaynda esa : Css dan foydalan
